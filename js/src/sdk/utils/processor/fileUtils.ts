@@ -7,10 +7,11 @@ import { saveFile } from "../fileUtils";
 
 const readFileContent = async (
   path: string
-): Promise<{ content: string; mimeType: string }> => {
+): Promise<{ fileName: string; content: string; mimeType: string }> => {
   try {
     const content = require("fs").readFileSync(path);
     return {
+      fileName: pathModule.basename(path),
       content: content.toString("base64"),
       mimeType: "application/octet-stream",
     };
@@ -21,7 +22,7 @@ const readFileContent = async (
 
 const readFileContentFromURL = async (
   path: string
-): Promise<{ content: string; mimeType: string }> => {
+): Promise<{ fileName: string; content: string; mimeType: string }> => {
   const response = await axios.get(path, {
     responseType: "arraybuffer",
   });
@@ -29,6 +30,7 @@ const readFileContentFromURL = async (
   const mimeType =
     response.headers["content-type"] || "application/octet-stream";
   return {
+    fileName: pathModule.basename(path),
     content: content.toString("base64"),
     mimeType,
   };
@@ -105,7 +107,7 @@ export const getFileDataAfterUploadingToS3 = async (
   );
 
   return {
-    name: pathModule.basename(path) || `${actionName}_${Date.now()}`,
+    name: fileData.fileName,
     mimetype: fileData.mimeType,
     s3key: s3key,
   };
