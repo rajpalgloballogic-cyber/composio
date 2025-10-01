@@ -17,7 +17,7 @@ ToolkitVersionParam = t.Union[
 class MCPToolkitConfig(te.TypedDict):
     """Configuration for a single toolkit in MCP server or ToolRouter session."""
 
-    toolkit: te.NotRequired[str]  # e.g., "github", "slack", "composio_search"
+    toolkit: te.NotRequired[str] # e.g., "github", "slack", "composio_search"
     auth_config_id: te.NotRequired[
         str
     ]  # Auth configuration ID (for toolkits requiring auth)
